@@ -1,0 +1,23 @@
+- name: Deploy app to EC2
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Docker
+      apt:
+        name: docker.io
+        state: present
+        update_cache: true
+
+    - name: Start Docker
+      service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Pull image
+      command: docker pull myapp:latest
+
+    - name: Run container
+      command: docker run -d --name myapp -p 5000:5000 myapp:latest
+      ignore_errors: true
